@@ -74,4 +74,3 @@ docker run --rm -it \
 ## Limitaciones conocidas
 
 - El “en uso” se detecta comparando contra la columna `.Image` de `docker ps -a`. En algunos casos eso puede venir como `repo:tag` y no como ID. Si te interesa que sea 100% preciso, se puede ajustar esa parte.
-# docker-cleanup
