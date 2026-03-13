@@ -1,0 +1,18 @@
+version: '2'
+
+services:
+  docker-image-cleaner:
+    image: docker-image-cleaner
+    privileged: true
+    restart: always
+
+    environment:
+      KEEP_IMAGES: 2
+      CLEAN_INTERVAL: 7d
+      EXCLUDE_REPOS: rancher/,alpine,ubuntu,amazonlinux
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+
+    labels:
+      io.rancher.scheduler.global: 'true'
